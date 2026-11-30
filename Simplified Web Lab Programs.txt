@@ -1,0 +1,317 @@
+============================================================
+PRG 1: BASIC HTML TAGS
+============================================================
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My First Web Page</title>
+</head>
+<body>
+    <marquee>Welcome to vtucode</marquee>
+
+    <h1>H1 Heading</h1>
+    <h2>H2 Heading</h2>
+    <h3>H3 Heading</h3>
+    <h4>H4 Heading</h4>
+    <h5>H5 Heading</h5>
+    <h6>H6 Heading</h6>
+
+    <p>This is a paragraph.</p>
+    <hr>
+    <p>Line before break.<br>Line after break.</p>
+
+    <blockquote>This is a blockquote.</blockquote>
+    <pre>Preformatted text
+    preserves spaces.</pre>
+
+    <p><b>Bold</b>, <i>Italic</i>, <u>Underline</u></p>
+    <p>X<sup>2</sup>, H<sub>2</sub>O</p>
+    <p><em>Emphasized</em>, <strong>Strong</strong>, <mark>Marked</mark></p>
+    <p><small>Small</small>, <del>Deleted</del>, <ins>Inserted</ins>, <code>Inline Code</code></p>
+</body>
+</html>
+
+
+============================================================
+PRG 2: CLASS TIME TABLE
+============================================================
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Time Table</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; text-align: center; }
+        th, td { border: 1px solid black; padding: 8px; }
+        .lab { background: lightgreen; font-weight: bold; }
+        .break { background: lavender; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1 align="center">Class Time Table</h1>
+    <table>
+        <thead>
+            <tr>
+                <th colspan="2"><img src="TJ.JPG" alt="Logo" height="40"></th>
+                <th colspan="3">Semester: V (Odd Sem)</th>
+                <th colspan="3">Academic Year: 2026-27</th>
+            </tr>
+            <tr>
+                <th colspan="8">CSE S5 - 'A'</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th>1<br>8:45-9:45</th>
+                <th>2<br>9:45-10:45</th>
+                <th>SHORT BREAK<br>10:45-11:00</th>
+                <th>3<br>11:00-12:00</th>
+                <th>4<br>12:00-1:00</th>
+                <th>LUNCH BREAK<br>1:00-1:45</th>
+                <th>5<br>1:45-2:45</th>
+                <th>6<br>2:45-3:45</th>
+            </tr>
+            <tr>
+                <td>SE&PM</td>
+                <td>Placement</td>
+                <td rowspan="6" class="break">SHORT BREAK</td>
+                <td>USP</td>
+                <td>CN</td>
+                <td rowspan="6" class="break">LUNCH BREAK</td>
+                <td colspan="2" class="lab">WEB LAB (A) / CN LAB (B)</td>
+            </tr>
+            <tr>
+                <td>RM&IPR</td><td>CN</td>
+                <td colspan="2" class="lab">MINI PROJECT</td>
+                <td>SE&PM</td><td>Placement</td>
+            </tr>
+            <tr>
+                <td colspan="2" class="lab">CN LAB (A) / WEB LAB (B)</td>
+                <td>CN</td><td>USP</td><td>Placement</td><td>RM&IPR</td>
+            </tr>
+            <tr>
+                <td>EVS</td><td>USP</td><td>TOC</td><td>Placement</td><td>TOC</td><td>CLUB</td>
+            </tr>
+            <tr>
+                <td>TOC</td><td>TOC</td><td>RM&IPR</td><td>Placement</td>
+                <td colspan="2" class="lab">MINI PROJECT</td>
+            </tr>
+            <tr>
+                <td>RM&IPR</td><td>CN</td><td>SE&PM</td><td>TOC</td><td>Library</td><td>NCMC</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr><td colspan="8">End of Time Table</td></tr>
+        </tfoot>
+    </table>
+</body>
+</html>
+
+
+============================================================
+PRG 3: EXTERNAL CSS SELECTORS & DEVICE TIME
+============================================================
+
+--- index.html ---
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Selectors</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>External CSS and Selectors</h2>
+        <h3 id="subtitle">Different CSS Selectors</h3>
+        <hr>
+
+        <p>Element selector paragraph.</p>
+        <p class="highlight">Class selector paragraph.</p>
+        <div id="special-box">ID selector div.</div>
+        <p>Paragraph with <span>styled span</span>.</p>
+
+        <div class="info">
+            <h3>Device Time</h3>
+            <p>Current time: <time id="deviceTime">Loading...</time></p>
+        </div>
+
+        <img src="cs.jfif" alt="Computer Science" width="150">
+        <p><a href="https://www.w3schools.com" target="_blank">Visit w3schools</a></p>
+    </div>
+
+    <script>
+        function updateTime() {
+            document.getElementById("deviceTime").textContent = new Date().toLocaleString();
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+    </script>
+</body>
+</html>
+
+--- style.css ---
+
+body { font-family: Arial; margin: 20px; }
+p { color: #333; }                              /* Element selector */
+.highlight { background: yellow; padding: 5px; } /* Class selector */
+#special-box { border: 2px solid blue; padding: 10px; } /* ID selector */
+#subtitle { color: darkred; }                   /* ID selector */
+span { color: green; font-weight: bold; }       /* Element selector */
+a:hover { color: red; }                         /* Pseudo-class selector */
+
+
+============================================================
+PRG 4: STUDENT REGISTRATION FORM
+============================================================
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TJIT Registration</title>
+    <style>
+        body { font-family: Arial; background: #222; display: flex; justify-content: center; padding: 20px; }
+        .box { width: 450px; background: white; padding: 20px; border-radius: 10px; border: 2px solid red; }
+        .header { text-align: center; border-bottom: 2px solid red; padding-bottom: 10px; }
+        label { display: block; font-weight: bold; margin-top: 10px; }
+        input, select, textarea { width: 100%; padding: 8px; box-sizing: border-box; margin-top: 4px; }
+        .row { display: flex; gap: 10px; }
+        .row div { flex: 1; }
+        .inline input { width: auto; }
+        button { width: 48%; padding: 10px; margin-top: 15px; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="header">
+            <img src="tjit.jpg" alt="TJIT Logo" width="70">
+            <h2>T. John Institute of Technology</h2>
+            <p>STUDENT REGISTRATION PORTAL</p>
+        </div>
+
+        <form>
+            <div class="row">
+                <div><label>First Name</label><input type="text" required></div>
+                <div><label>Last Name</label><input type="text" required></div>
+            </div>
+
+            <label>Email</label><input type="email" required>
+            <label>Password</label><input type="password" required>
+
+            <div class="row">
+                <div><label>Date of Birth</label><input type="date"></div>
+                <div>
+                    <label>Country</label>
+                    <select>
+                        <option>India</option>
+                        <option>USA</option>
+                        <option>UK</option>
+                    </select>
+                </div>
+            </div>
+
+            <label>Gender</label>
+            <div class="inline">
+                <input type="radio" name="gender"> Male
+                <input type="radio" name="gender"> Female
+                <input type="radio" name="gender"> Other
+            </div>
+
+            <label>Bio</label>
+            <textarea rows="3"></textarea>
+
+            <div class="inline" style="margin-top:10px;">
+                <input type="checkbox" required> I agree to the terms
+            </div>
+
+            <button type="submit" style="background:red;">REGISTER</button>
+            <button type="reset" style="background:black;">RESET</button>
+        </form>
+    </div>
+</body>
+</html>
+
+
+============================================================
+PRG 5: SEMANTIC NEWSPAPER PAGE
+============================================================
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Newspaper Page</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        header, footer { background: purple; color: white; padding: 15px; border-radius: 8px; }
+        header { display: flex; justify-content: space-between; align-items: center; }
+        header a { color: white; text-decoration: none; margin: 0 10px; }
+        .content { display: flex; gap: 20px; margin: 20px 0; }
+        main { flex: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        article, aside, section { border: 1px solid #ccc; padding: 15px; border-radius: 8px; }
+        aside { flex: 1; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        footer { text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#"><b>Newspaper</b></a>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <div class="content">
+        <main>
+            <article>
+                <h2>Article Title 1</h2>
+                <figure>
+                    <img src="https://via.placeholder.com/300x200" alt="News 1" width="100%">
+                    <figcaption>Image Caption 1</figcaption>
+                </figure>
+                <p>Content of the first article.</p>
+            </article>
+
+            <article>
+                <h2>Article Title 2</h2>
+                <figure>
+                    <img src="https://via.placeholder.com/300x200" alt="News 2" width="100%">
+                    <figcaption>Image Caption 2</figcaption>
+                </figure>
+                <p>Content of the second article.</p>
+            </article>
+        </main>
+
+        <aside>
+            <h3>Related News</h3>
+            <ul>
+                <li><a href="#">Related News 1</a></li>
+                <li><a href="#">Related News 2</a></li>
+                <li><a href="#">Related News 3</a></li>
+            </ul>
+        </aside>
+    </div>
+
+    <section>
+        <h2>Recent Posts</h2>
+        <table>
+            <caption>List of Posts</caption>
+            <thead>
+                <tr><th>Post Title</th><th>Date</th><th>Author</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Post 1</td><td>2024-08-30</td><td>Author 1</td></tr>
+                <tr><td>Post 2</td><td>2024-08-29</td><td>Author 2</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Newspaper. All rights reserved.</p>
+    </footer>
+</body>
+</html>
