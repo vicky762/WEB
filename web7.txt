@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON Converter Toolkit</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    margin: 0;
+}
+
+header, footer {
+    background: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+main {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 10px;
+}
+
+section {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+h2 {
+    color: #1d4ed8;
+    font-size: 19px;
+}
+
+textarea, input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    font-family: monospace;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+}
+
+textarea {
+    height: 110px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: 0;
+    padding: 11px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+pre {
+    background: #f8fafc;
+    padding: 15px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>JSON Converter Toolkit</h1>
+    <p>All-in-One JavaScript Utility</p>
+</header>
+
+<main>
+
+<section>
+    <h2>A. JSON Text to JavaScript Object</h2>
+    <textarea id="jsonInput" placeholder='{"name":"John","age":25}'></textarea>
+    <button onclick="jsonToObject()">Convert JSON</button>
+    <pre id="objectResult"></pre>
+</section>
+
+<section>
+    <h2>B. JSON to Date</h2>
+    <input id="dateInput" placeholder="Enter date or timestamp">
+    <button onclick="jsonToDate()">Convert to Date</button>
+    <pre id="dateResult"></pre>
+</section>
+
+<section>
+    <h2>C1. JSON to CSV</h2>
+    <textarea id="jsonCSVInput" placeholder='[{"name":"John","age":25},{"name":"Mary","age":30}]'></textarea>
+    <button onclick="jsonToCSV()">Convert JSON to CSV</button>
+    <pre id="csvResult"></pre>
+</section>
+
+<section>
+    <h2>C2. CSV to JSON</h2>
+    <textarea id="csvInput" placeholder="name,age&#10;John,25&#10;Mary,30"></textarea>
+    <button onclick="csvToJSON()">Convert CSV to JSON</button>
+    <pre id="jsonResult"></pre>
+</section>
+
+<section>
+    <h2>D. String to Hash</h2>
+    <input id="hashInput" placeholder="Enter text">
+    <select id="algorithm">
+        <option>SHA-256</option>
+        <option>SHA-384</option>
+        <option>SHA-512</option>
+    </select>
+    <button onclick="createHash()">Generate Hash</button>
+    <pre id="hashResult"></pre>
+</section>
+
+</main>
+
+<footer>
+    JSON Converter Toolkit | HTML + CSS + JavaScript
+</footer>
+
+<script>
+
+function jsonToObject() {
+    try {
+        const obj = JSON.parse(document.getElementById("jsonInput").value);
+        document.getElementById("objectResult").textContent = JSON.stringify(obj, null, 4);
+    } catch (e) {
+        document.getElementById("objectResult").textContent = "Error: " + e.message;
+    }
+}
+
+function jsonToDate() {
+    try {
+        const value = document.getElementById("dateInput").value.trim();
+        let date;
+
+        if (/^\d{2}-\d{2}-\d{4}$/.test(value)) {
+            const [d, m, y] = value.split("-").map(Number);
+            date = new Date(y, m - 1, d);
+
+            if (date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d)
+                throw new Error("Invalid date");
+        } else {
+            date = new Date(value);
+        }
+
+        if (isNaN(date.getTime())) throw new Error("Invalid date");
+
+        const result = {
+            ISODate: date.toISOString(),
+            LocalDate: date.toLocaleString(),
+            Timestamp: date.getTime(),
+            UTCDate: date.toUTCString()
+        };
+
+        document.getElementById("dateResult").textContent = JSON.stringify(result, null, 4);
+    } catch (e) {
+        document.getElementById("dateResult").textContent = "Error: " + e.message;
+    }
+}
+
+function jsonToCSV() {
+    try {
+        const json = JSON.parse(document.getElementById("jsonCSVInput").value);
+
+        if (!Array.isArray(json) || !json.length || !json.every(r => r && typeof r === "object" && !Array.isArray(r)))
+            throw new Error("Enter a non-empty JSON array of objects");
+
+        const headers = [...new Set(json.flatMap(Object.keys))];
+        const escape = v => '"' + (v == null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v)).replace(/"/g, '""') + '"';
+
+        const csv = [
+            headers.map(escape).join(","),
+            ...json.map(row => headers.map(h => escape(row[h])).join(","))
+        ].join("\n");
+
+        document.getElementById("csvResult").textContent = csv;
+    } catch (e) {
+        document.getElementById("csvResult").textContent = "Error: " + e.message;
+    }
+}
+
+function csvToJSON() {
+    try {
+        const csv = document.getElementById("csvInput").value;
+
+        function parseCSV(input) {
+            const rows = [];
+            let row = [], field = "", quoted = false;
+
+            for (let i = 0; i < input.length; i++) {
+                const c = input[i];
+
+                if (quoted) {
+                    if (c === '"' && input[i + 1] === '"') {
+                        field += '"';
+                        i++;
+                    } else if (c === '"') {
+                        quoted = false;
+                    } else {
+                        field += c;
+                    }
+                } else if (c === '"') {
+                    quoted = true;
+                } else if (c === ',') {
+                    row.push(field);
+                    field = "";
+                } else if (c === '\n') {
+                    row.push(field);
+                    rows.push(row);
+                    row = [];
+                    field = "";
+                } else if (c !== '\r') {
+                    field += c;
+                }
+            }
+
+            if (quoted) throw new Error("Unclosed quoted field");
+
+            row.push(field);
+            rows.push(row);
+            return rows.filter(r => !(r.length === 1 && r[0] === ""));
+        }
+
+        const rows = parseCSV(csv);
+        if (rows.length < 2) throw new Error("CSV must contain headers and data");
+
+        const headers = rows[0];
+        if (new Set(headers).size !== headers.length) throw new Error("Duplicate headers found");
+
+        const result = rows.slice(1).map(row => {
+            if (row.length !== headers.length) throw new Error("Invalid number of columns");
+            return Object.fromEntries(headers.map((h, i) => [h, row[i]]));
+        });
+
+        document.getElementById("jsonResult").textContent = JSON.stringify(result, null, 4);
+    } catch (e) {
+        document.getElementById("jsonResult").textContent = "Error: " + e.message;
+    }
+}
+
+async function createHash() {
+    try {
+        if (!crypto.subtle) throw new Error("Use HTTPS or localhost");
+
+        const text = document.getElementById("hashInput").value;
+        const algorithm = document.getElementById("algorithm").value;
+        const data = new TextEncoder().encode(text);
+        const hash = await crypto.subtle.digest(algorithm, data);
+        const result = Array.from(new Uint8Array(hash))
+            .map(b => b.toString(16).padStart(2, "0")).join("");
+
+        document.getElementById("hashResult").textContent = algorithm + ":\n" + result;
+    } catch (e) {
+        document.getElementById("hashResult").textContent = "Error: " + e.message;
+    }
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Calculator</title>
+<style>
+body{background:#ddd;font-family:Arial;text-align:center}
+.calculator{background:#222;width:270px;padding:15px;margin:50px auto;border-radius:15px}
+input{width:95%;height:55px;font-size:25px;text-align:right;margin-bottom:10px;box-sizing:border-box}
+button{width:55px;height:50px;margin:3px;font-size:20px;border:0;border-radius:8px;cursor:pointer}
+.op{background:orange;color:white}
+.eq{background:green;color:white}
+</style>
+</head>
+<body>
+
+<div class="calculator">
+<h2 style="color:white">Calculator</h2>
+<input id="display" readonly>
+
+<div>
+<button onclick="clearDisplay()" class="op">AC</button>
+<button onclick="del()" class="op">DEL</button>
+<button onclick="add('%')" class="op">%</button>
+<button onclick="add('/')" class="op">÷</button>
+
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button onclick="add('*')" class="op">×</button>
+
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button onclick="add('-')" class="op">−</button>
+
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button onclick="add('+')" class="op">+</button>
+
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+<button onclick="add('**')">xʸ</button>
+<button onclick="calculate()" class="eq">=</button>
+
+<button onclick="sqrt()" class="op">√</button>
+<button onclick="square()" class="op">x²</button>
+</div>
+</div>
+
+<script>
+let d=document.getElementById("display");
+
+function add(v){d.value+=v}
+function clearDisplay(){d.value=""}
+function del(){d.value=d.value.slice(0,-1)}
+
+function calculate(){
+try{
+if(!d.value || !/^[0-9+\-*/%.() ]+$/.test(d.value)) throw 0;
+let r=Function("return ("+d.value+")")();
+d.value=Number.isFinite(r)?r:"Error";
+}catch{d.value="Error"}
+}
+
+function sqrt(){
+let n=Number(d.value);
+d.value=d.value!==""&&n>=0?Math.sqrt(n):"Error";
+}
+
+function square(){
+let n=Number(d.value);
+d.value=d.value!==""?n*n:"";
+}
+</script>
+
+</body>
+</html>
