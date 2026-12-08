@@ -1,0 +1,167 @@
+    .related-news a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      margin: 20px 0;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 1px 2px #091e423f;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    caption {
+      background: #ddd;
+      color: #333;
+      font-weight: bold;
+      padding: 12px;
+      border-radius: 8px 8px 0 0;
+      font-size: 1.1em;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+    }
+
+    th {
+      background: #007bff;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#">Newspaper</a>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Services</a>
+      <a href="#">Marketing</a>
+      <a href="#">Updates</a>
+    </nav>
+  </header>
+
+  <div class="content">
+    <div class="main-content">
+
+      <article>
+        <h2>Artificial Intelligence Transforming the World</h2>
+        <figure>
+          <img src="ai.jpg" alt="Artificial Intelligence">
+          <figcaption>The future of artificial intelligence</figcaption>
+        </figure>
+        <p>Artificial intelligence is changing the way people live and work. From virtual assistants to self-driving vehicles, AI helps businesses improve productivity and solve complex problems. Responsible use of this technology will play an important role in the future.</p>
+      </article>
+
+      <article>
+        <h2>Technology Improves Education</h2>
+        <figure>
+          <img src="education.jpg" alt="Technology in Education">
+          <figcaption>Technology in modern classrooms</figcaption>
+        </figure>
+        <p>Digital technology has made education more accessible to students around the world. Online classes, educational apps, and digital libraries allow learners to study at their own pace. Teachers also use technology to make lessons more interactive and engaging.</p>
+      </article>
+
+      <article>
+        <h2>The Importance of a Healthy Lifestyle</h2>
+        <figure>
+          <img src="health.jpg" alt="Healthy Lifestyle">
+          <figcaption>Healthy food for a healthy life</figcaption>
+        </figure>
+        <p>Maintaining a healthy lifestyle is essential for physical and mental well-being. Eating nutritious food, exercising regularly, getting enough sleep, and drinking sufficient water can help people stay active. Small daily habits can make a meaningful difference to long-term health.</p>
+      </article>
+
+      <article>
+        <h2>Renewable Energy for a Greener Future</h2>
+        <figure>
+          <img src="energy.jpg" alt="Renewable Energy">
+          <figcaption>Clean energy for tomorrow</figcaption>
+        </figure>
+        <p>Renewable energy sources such as sunlight and wind offer cleaner alternatives to fossil fuels. Many countries are investing in solar panels and wind farms to reduce pollution and carbon emissions. Using energy efficiently is another important step toward protecting the environment.</p>
+      </article>
+
+      <article>
+        <h2>Digital Payments Transform Business</h2>
+        <figure>
+          <img src="payments.jpg" alt="Digital Payments">
+          <figcaption>The growth of digital transactions</figcaption>
+        </figure>
+        <p>Digital payments have made shopping and business transactions faster and more convenient. Customers can pay using mobile apps, cards, and QR codes instead of carrying cash. Businesses can maintain digital records and serve customers more efficiently while protecting financial information.</p>
+      </article>
+
+      <article>
+        <h2>Young People Leading Environmental Change</h2>
+        <figure>
+          <img src="environment.jpg" alt="Environmental Change">
+          <figcaption>Working together for a greener planet</figcaption>
+        </figure>
+        <p>Young people are taking action to protect the environment through tree planting, recycling, and community clean-up campaigns. These activities raise awareness about environmental problems and encourage responsible habits. Even small contributions can help create cleaner and healthier communities.</p>
+      </article>
+
+    </div>
+
+    <aside class="related-news">
+      <h3>Related News</h3>
+      <ul>
+        <li><a href="#">Latest Developments in Artificial Intelligence</a></li>
+        <li><a href="#">New Trends in Online Education</a></li>
+        <li><a href="#">Simple Ways to Reduce Plastic Waste</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <section>
+    <h2>Recent Posts</h2>
+    <table>
+      <caption>List of Posts</caption>
+      <thead>
+        <tr>
+          <th>Post Title</th>
+          <th>Date</th>
+          <th>Author</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>The Future of Artificial Intelligence</td>
+          <td>2026-10-10</td>
+          <td>Rahul Sharma</td>
+        </tr>
+        <tr>
+          <td>Digital Learning in Modern Classrooms</td>
+          <td>2026-10-09</td>
+          <td>Priya Patel</td>
+        </tr>
+        <tr>
+          <td>Building a Greener Tomorrow</td>
+          <td>2026-10-08</td>
+          <td>Amit Kumar</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Newspaper. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
